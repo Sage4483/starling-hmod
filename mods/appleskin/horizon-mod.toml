@@ -1,0 +1,9 @@
+id = "appleskin"
+name = "苹果皮（饥饿显示）"
+version = "0.1.0"
+api = "0.2"
+mod_abi = 1
+kind = "wasm"
+entry = "mod_init"
+tick = "mod_tick"
+capabilities = ["player_state", "hud_draw"]
