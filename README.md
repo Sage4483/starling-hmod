@@ -41,6 +41,13 @@
 - **geckolib**：本仓库不涉及（它是动画库，跟 hmod 化无关）。
 - native 通道整体保持不动。
 
+## 签名与共存
+
+本仓库出的包一律：**包名 `io.github.juanluci.starling.hmod` + 独立证书**，因此可以与现有的全模组包
+（`io.github.juanluci.starling`）**同机共存安装**。只换签名不够——包名必须一起换，否则同包名不同证书会直接装不上。
+补丁 `packaging/0003-hmod-variant.patch`（给上游 `build_apk.py` 加 `--hmod`）、发版自检脚本
+`tools/verify_coexist.sh`、私钥纪律见 `docs/SIGNING-AND-COEXIST.md`。
+
 ## 换加载器（Starling → Sunrise）：预留，暂不启用
 
 **当前不换。** 现在只做能力预留：`hmod-abi` 有 `sunrise` 编译开关（打开后 import 模块名切 `sunrise_host`，模组代码零改动），

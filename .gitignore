@@ -1,2 +1,8 @@
 /target
 /dist/*.wasm
+
+# 私钥永不入库
+*.keystore
+*.jks
+signing/
+*-keystore.txt
