@@ -6,6 +6,12 @@
 
 规划版 APK 与 native 补丁仍在 `Sage4483/starling-modlib`，本仓库只管 hmod 化本身。
 
+## 版本基线
+
+当前以 **Starling 0.9.0（arm64 / Android）** 作为样例基线，锚点只有一处：`config/base-version.toml`。
+升级到更高版本时改这一个文件，再重跑 `tools/build-wasm.sh`；因为模组走的是 `mod_abi` 判定，
+**内核升级不需要重编全部模组**——这正是本工程存在的理由。
+
 ## 现在仓库里有什么
 
 | 目录 | 内容 |
