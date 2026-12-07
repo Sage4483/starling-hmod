@@ -17,7 +17,7 @@
 | schematic | `world_read/write`、`world_render`、投影文件读 | 普通 hook + 渲染/文件服务 | 中 |
 | veinminer | `block_break` 事件、`world_read`、连锁请求 | 普通 hook | 好迁 |
 | player_bot | `entity_control`、`world_read/write`、寻路 | 服务化（假人 AI 在宿主） | 中 |
-| bridgingmod | `aim`（准心探边重瞄，必须在 `use_item` HEAD） | **服务 `aim`** | 高危→服务 |
+| bridgingmod | `aim`（准心探边重瞄，必须在 `use_item` HEAD） | **服务 `aim`** | 高危→服务（**本轮暂缓，不动**） |
 | 基岩破坏器 | `blocks.request_break_special`（活塞+拉杆状态机） | **服务 `blocks`** | 高危→服务 |
 | EnderLink | `net`（隧道、房间号、EOS） | **服务 `net`**（EOS 留在宿主，不进公开包） | 高危→服务 |
 
