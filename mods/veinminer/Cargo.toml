@@ -1,0 +1,20 @@
+[package]
+name = "hmod-veinminer"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "连锁挖掘（hmod 版）"
+
+[lib]
+path = "mod.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+hmod-abi = { path = "../../crates/hmod-abi" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+
+[workspace]
