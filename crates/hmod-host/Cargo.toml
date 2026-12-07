@@ -1,0 +1,9 @@
+[package]
+name = "hmod-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Host-side capability services: 模组只能请求，不能直接改世界"
+
+[dependencies]
+hmod-abi = { path = "../hmod-abi" }
