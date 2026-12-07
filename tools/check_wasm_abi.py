@@ -13,7 +13,12 @@
 import sys, struct
 
 MOD_ABI = 1
-ALLOWED_IMPORTS = {("hmod", "host_call"), ("hmod", "host_cap")}
+ALLOWED_IMPORTS = {
+    ("hmod", "host_call"),
+    ("hmod", "host_cap"),
+    ("sunrise_host", "host_call"),
+    ("sunrise_host", "host_cap"),
+}
 
 
 def leb(b, i):
