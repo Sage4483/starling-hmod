@@ -1,0 +1,20 @@
+[package]
+name = "hmod-enderlink"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "EnderLink 联机（hmod 版）"
+
+[lib]
+path = "mod.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+hmod-abi = { path = "../../crates/hmod-abi" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+
+[workspace]
