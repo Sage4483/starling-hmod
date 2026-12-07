@@ -19,13 +19,23 @@ jobs:
       - name: 宿主服务单元测试
         run: cargo test -p hmod-host --verbose
 
-      - name: 编译全部 hmod + ABI 校验 + 打包
+      - name: 编译全部 hmod（Starling 通道）+ ABI 校验 + 打包
+        run: bash tools/build-wasm.sh
+
+      - name: 编译全部 hmod（Sunrise 通道）+ ABI 校验 + 打包
+        env:
+          LOADER: sunrise
         run: bash tools/build-wasm.sh
 
       - name: 产物清单
-        run: ls -l dist
+        run: ls -l dist/starling dist/sunrise
 
       - uses: actions/upload-artifact@v4
         with:
-          name: hmods
-          path: dist/*.hmod
+          name: hmods-starling
+          path: dist/starling/*.hmod
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hmods-sunrise
+          path: dist/sunrise/*.hmod
