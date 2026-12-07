@@ -1,0 +1,9 @@
+id = "player_bot"
+name = "假人"
+version = "0.1.0"
+api = "0.2"
+mod_abi = 1
+kind = "wasm"
+entry = "mod_init"
+tick = "mod_tick"
+capabilities = ["entity_control", "world_read"]
