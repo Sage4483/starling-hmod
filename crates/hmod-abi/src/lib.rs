@@ -12,9 +12,26 @@
 pub const MOD_ABI: u32 = 1;
 
 // ---------- 宿主导入 ----------
-#[cfg(target_arch = "wasm32")]
+// 换加载器只动这一处：import 模块名。入口签名与负载编码不变，模组代码一个字都不用改。
+#[cfg(all(target_arch = "wasm32", not(feature = "sunrise")))]
 mod imp {
     #[link(wasm_import_module = "hmod")]
+    extern "C" {
+        pub fn host_call(
+            service: u32,
+            method: u32,
+            req: *const u8,
+            req_len: u32,
+            out: *mut u8,
+            out_cap: u32,
+        ) -> i64;
+        pub fn host_cap(name: *const u8, name_len: u32) -> u32;
+    }
+}
+
+#[cfg(all(target_arch = "wasm32", feature = "sunrise"))]
+mod imp {
+    #[link(wasm_import_module = "sunrise_host")]
     extern "C" {
         pub fn host_call(
             service: u32,
