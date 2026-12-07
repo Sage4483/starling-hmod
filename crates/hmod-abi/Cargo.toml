@@ -1,0 +1,9 @@
+[package]
+name = "hmod-abi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Guest-side ABI shim: the only door a .hmod may use"
+
+[lib]
+crate-type = ["rlib"]
