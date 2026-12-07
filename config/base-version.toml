@@ -1,0 +1,6 @@
+# 唯一的版本锚点：升级 Starling 时只改这里
+starling_version = "0.9.0"      # 当前样例基线（arm64，Android）
+starling_tag     = "v0.9.0"
+mod_abi          = 1            # 破坏性接口版本；改签名才 +1
+hmod_api         = "0.2"
+min_abi          = 1
