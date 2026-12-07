@@ -1,4 +1,6 @@
-# 换加载器：Starling → Sunrise
+# 换加载器：Starling → Sunrise（预案，当前不启用）
+
+> 状态：2026-12-08 按用户要求**暂不切换**。本文只是预案与清单，等 Starling 更新/换加载器时再执行。
 
 结论先说：**模组本体不用重写，换的是一层薄适配。** 我们所有 `.hmod` 只认三样东西——导入模块名、两个函数签名、
 manifest 里的能力声明。其余（宿主服务、拒绝路径、白名单、频率限制）全在宿主侧，跟着宿主走。
@@ -16,11 +18,10 @@ manifest 里的能力声明。其余（宿主服务、拒绝路径、白名单�
 
 **不动的**：15（现在 14）个模组的业务代码、能力枚举、编码格式、拒绝码、测试。
 
-## 已经做好的部分
+## 已经预留好的部分（不启用）
 
-- `hmod-abi` 加了 `sunrise` feature：打开它，import 模块名变 `sunrise_host`，其余契约一字不改。
-- `tools/build-wasm.sh` 支持 `LOADER=starling|sunrise`，产物分别落 `dist/starling/`、`dist/sunrise/`，
-  `target/` 也按加载器分目录，避免两套产物互相覆盖（这坑踩过一次，已修）。
+- `hmod-abi` 加了 `sunrise` feature（默认关闭）：打开它，import 模块名变 `sunrise_host`，其余契约一字不改。
+- `tools/build-wasm.sh` 支持 `LOADER=starling|sunrise`（默认 starling），产物分目录、`target/` 也分目录——避免两套产物互相覆盖（这坑踩过一次，已修）。
 - `tools/check_wasm_abi.py` 同时放行 `hmod.*` 和 `sunrise_host.*` 两组导入，越界仍直接卡构建。
 
 ## 换之前的三个前置条件（要先确认，不能猜）
