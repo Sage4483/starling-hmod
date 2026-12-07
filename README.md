@@ -20,7 +20,7 @@
 | `crates/hmod-host` | 宿主侧能力服务（blocks / net / aim / hud / render / persist / player / entity / camera / input / registry / item），含白名单、越界、频率校验 |
 | `mods/*` | 14 个模组包（12 个原有模组 + 基岩破坏器 + EnderLink），每个含 `horizon-mod.toml`、`Cargo.toml`、`mod.rs`；**bridgingmod 暂缓**（见下） |
 | `tools/` | `build-wasm.sh` 一键编译打包；`check_wasm_abi.py` ABI 闸门；`pack_hmod.py` 打包 |
-| `dist/*.hmod` | 已构建的 14 个包（600 B ~ 1.9 KB） |
+| `dist/starling/*.hmod`、`dist/sunrise/*.hmod` | 两条加载器通道各 14 个已构建包（0.6–2.6 KB），共 28 个 |
 | `docs/` | 迁移台账 |
 
 ## 已经跑通的部分（可复核）
@@ -40,6 +40,12 @@
 - **bridgingmod**：不迁、不改、不打包。它的行为点在 `use_item` HEAD 上改朝向，属于"高危且强耦合渲染管线"的一类，等 blocks/aim 服务在真机上稳定后再单独开分支处理。
 - **geckolib**：本仓库不涉及（它是动画库，跟 hmod 化无关）。
 - native 通道整体保持不动。
+
+## 换加载器（Starling → Sunrise）
+
+`hmod-abi` 带了 `sunrise` 编译开关：`LOADER=sunrise bash tools/build-wasm.sh` 就把 import 模块名切到 `sunrise_host`，
+产物落 `dist/sunrise/`，**模组代码一个字不改**。前置条件与切换清单见 `docs/LOADER-PORTABILITY.md`——
+最关键的一条：Sunrise 得真的开放 wasm 通道，否则这套包在它上面没有落脚点。
 
 ## 三条原则
 
