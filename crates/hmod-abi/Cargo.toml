@@ -7,3 +7,8 @@ description = "Guest-side ABI shim: the only door a .hmod may use"
 
 [lib]
 crate-type = ["rlib"]
+
+[features]
+default = []
+# 换到 Sunrise 加载器时打开：import 模块名切到 sunrise_host，其余契约不变
+sunrise = []
